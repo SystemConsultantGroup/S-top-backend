@@ -1,0 +1,22 @@
+name: CD
+
+on:
+  push:
+    branches: [main]
+
+permissions:
+  attestations: write
+  contents: read
+  id-token: write
+  packages: write
+
+jobs:
+  build-image:
+    uses: SystemConsultantGroup/kubernetes/.github/workflows/build-image.yaml@c8d64a48f2243073412f7c92e9c12c7070245974
+    with:
+      application: s-top
+      workload: be
+      image: ghcr.io/systemconsultantgroup/s-top-be
+    secrets:
+      KUBERNETES_APP_ID: ${{ secrets.KUBERNETES_APP_ID }}
+      KUBERNETES_APP_PRIVATE_KEY: ${{ secrets.KUBERNETES_APP_PRIVATE_KEY }}
