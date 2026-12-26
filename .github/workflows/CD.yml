@@ -15,7 +15,7 @@ jobs:
     uses: SystemConsultantGroup/kubernetes/.github/workflows/build-image.yaml@c8d64a48f2243073412f7c92e9c12c7070245974
     with:
       application: s-top
-      workload: be
+      workload: backend
       image: ghcr.io/systemconsultantgroup/s-top-be
     secrets:
       KUBERNETES_APP_ID: ${{ secrets.KUBERNETES_APP_ID }}
