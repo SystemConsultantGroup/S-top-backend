@@ -1,7 +1,7 @@
 spring:
   auth:
     jwt:
-      secretKey: secretsecretsecretsecretsecretsecretsecretsecret
+      secretKey: ${JWT_SECRET}
       refreshTokenExpiry: 36000000
       accessTokenExpiry: 36000000
   jpa:
